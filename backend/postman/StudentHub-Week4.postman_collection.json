@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "StudentHub Week 4 API",
+    "description": "CRUD and search tests for the integrated StudentHub app.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "List students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "Search students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students?search=aarav"
+      }
+    },
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Demo Student\",\n  \"email\": \"demo.student@example.com\",\n  \"phone\": \"9876543210\",\n  \"course\": \"B.Tech IT\",\n  \"year_of_study\": 3,\n  \"department\": \"Information Technology\",\n  \"address\": \"Karur\"\n}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "Get student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Demo Student Updated\",\n  \"email\": \"demo.updated@example.com\",\n  \"phone\": \"9876543211\",\n  \"course\": \"B.Tech IT\",\n  \"year_of_study\": 3,\n  \"department\": \"Information Technology\",\n  \"address\": \"Karur\"\n}"
+        },
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Delete student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    }
+  ]
+}
